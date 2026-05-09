@@ -23,11 +23,6 @@ from utils.funciones import (
     preparar_datos,
 )
 
-
-# ============================================================
-# 1. Configuración general
-# ============================================================
-
 st.set_page_config(
     page_title="Dashboard Salud | Actividad 3",
     layout="wide",
@@ -55,11 +50,6 @@ COLOR_SECUNDARIO = "#7C3AED"
 COLOR_TEXTO = "#0F172A"
 COLOR_SUAVE = "#F8FAFC"
 COLOR_BORDE = "#E2E8F0"
-
-
-# ============================================================
-# 2. Estilos visuales
-# ============================================================
 
 st.markdown(
     """
@@ -226,10 +216,6 @@ st.markdown(
 )
 
 
-# ============================================================
-# 3. Funciones cacheadas
-# ============================================================
-
 @st.cache_data
 def cargar_datos_local_cache(ruta_csv: str) -> pd.DataFrame:
     return cargar_datos_desde_ruta(ruta_csv)
@@ -244,10 +230,6 @@ def cargar_datos_subidos_cache(contenido_archivo: bytes) -> pd.DataFrame:
 def preparar_datos_cache(datos: pd.DataFrame) -> pd.DataFrame:
     return preparar_datos(datos)
 
-
-# ============================================================
-# 4. Funciones visuales auxiliares
-# ============================================================
 
 def crear_kpi_card(icono: str, titulo: str, valor: str, nota: str) -> None:
     st.markdown(
@@ -310,10 +292,6 @@ def obtener_colores_multiples(cantidad: int):
     return colores
 
 
-# ============================================================
-# 5. Encabezado
-# ============================================================
-
 st.markdown(
     """
     <div class="hero-card">
@@ -335,10 +313,6 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-
-# ============================================================
-# 6. Carga de datos
-# ============================================================
 
 st.sidebar.markdown("## 🗂️ Carga de datos")
 
@@ -387,10 +361,6 @@ if datos.empty:
     st.error("No hay datos válidos después del proceso de limpieza.")
     st.stop()
 
-
-# ============================================================
-# 7. Filtros
-# ============================================================
 
 st.sidebar.markdown("## 🎛️ Filtros analíticos")
 
@@ -448,9 +418,6 @@ if datos_filtrados.empty:
     st.stop()
 
 
-# ============================================================
-# 8. Datos agregados
-# ============================================================
 
 metricas = calcular_metricas(datos_filtrados)
 datos_temporales = crear_serie_temporal(datos_filtrados)
@@ -477,10 +444,6 @@ servicio_mayor_reingreso = resumen_servicio.sort_values(
 ).iloc[0]
 
 
-# ============================================================
-# 9. Resumen del periodo analizado
-# ============================================================
-
 st.markdown(
     f"""
     <div class="section-card">
@@ -493,9 +456,6 @@ st.markdown(
 )
 
 
-# ============================================================
-# 10. KPIs principales
-# ============================================================
 
 st.subheader("Indicadores principales")
 
@@ -533,10 +493,6 @@ with col4:
         nota="Promedio por atención",
     )
 
-
-# ============================================================
-# 11. Alertas ejecutivas
-# ============================================================
 
 st.markdown("### Lectura ejecutiva rápida")
 
@@ -582,9 +538,6 @@ with col_c:
     )
 
 
-# ============================================================
-# 12. Pestañas principales
-# ============================================================
 
 tab_tendencias, tab_comparativos, tab_riesgo, tab_tablas = st.tabs(
     [
@@ -595,10 +548,6 @@ tab_tendencias, tab_comparativos, tab_riesgo, tab_tablas = st.tabs(
     ]
 )
 
-
-# ============================================================
-# 13. Tendencias temporales
-# ============================================================
 
 with tab_tendencias:
     st.markdown("### Comportamiento temporal de pacientes atendidos")
@@ -661,9 +610,6 @@ with tab_tendencias:
     st.plotly_chart(grafico_mensual, use_container_width=True)
 
 
-# ============================================================
-# 14. Comparativos entre servicios
-# ============================================================
 
 with tab_comparativos:
     col_izq, col_der = st.columns(2)
@@ -757,9 +703,6 @@ with tab_comparativos:
         plt.close(figura)
 
 
-# ============================================================
-# 15. Análisis de reingreso y eficiencia
-# ============================================================
 
 with tab_riesgo:
     st.markdown("### Matriz de eficiencia clínica")
@@ -833,10 +776,6 @@ with tab_riesgo:
         unsafe_allow_html=True,
     )
 
-
-# ============================================================
-# 16. Tablas y detalle
-# ============================================================
 
 with tab_tablas:
     st.markdown("### Resumen consolidado por servicio")
@@ -921,9 +860,6 @@ with tab_tablas:
         )
 
 
-# ============================================================
-# 17. Medidor ejecutivo
-# ============================================================
 
 st.divider()
 
@@ -975,53 +911,3 @@ fig_gauge.update_layout(
 st.plotly_chart(fig_gauge, use_container_width=True)
 
 
-# ============================================================
-# 18. Checklist
-# ============================================================
-
-if mostrar_checklist:
-    st.subheader("Lista de verificación de la aplicación")
-
-    checklist = pd.DataFrame(
-        {
-            "Criterio": [
-                "La aplicación ejecuta sin errores",
-                "Los datos se cargan correctamente",
-                "Se usan filtros funcionales",
-                "Los indicadores responden a los filtros",
-                "Los gráficos se actualizan correctamente",
-                "El layout es claro y ordenado",
-                "Se usa caché cuando corresponde",
-                "Se controla el caso de datos vacíos",
-                "El código está organizado y comentado",
-                "La aplicación tiene coherencia analítica",
-                "Se usan al menos dos librerías de visualización",
-                "La presentación visual es profesional",
-            ],
-            "Verificación": ["Sí"] * 12,
-        }
-    )
-
-    st.dataframe(
-        checklist,
-        use_container_width=True,
-        hide_index=True,
-    )
-
-
-# ============================================================
-# 19. Pie de página
-# ============================================================
-
-st.markdown(
-    """
-    <br>
-    <div class="section-card">
-        <span class="small-muted">
-            Dashboard construido con Streamlit, Pandas, Plotly, Altair y Matplotlib.
-            Diseño orientado a analítica ejecutiva y toma de decisiones en salud.
-        </span>
-    </div>
-    """,
-    unsafe_allow_html=True,
-)
